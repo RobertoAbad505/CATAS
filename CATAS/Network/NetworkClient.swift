@@ -8,7 +8,7 @@
 import Foundation
 import Combine
 
-final class NetworkClient: APIClient {
+final class NetworkService: BusinessNetworkProtocol {
     
     func fetch<T>(_ type: T.Type, from url: URL) async throws -> T where T : Decodable {
         
@@ -21,15 +21,14 @@ final class NetworkClient: APIClient {
         guard (200...299).contains(httpResponse.statusCode) else {
             throw NetworkErrors.httpError
         }
+        print("URL: \(url.absoluteString)")
+        print("Response---------------------------------------")
         print(String(data: data, encoding: .utf8) ?? "Invalid JSON")
+        print("END OF RESPONSE--------------------------------")
         return try JSONDecoder().decode(T.self, from: data)
     }
     
-    
-}
-
-final class NetworkCombineClient: CombineClient {
-    func request<T>(_ type: T.Type, from url: URL) -> AnyPublisher<T, Error> where T : Decodable {
+    func fetch<T>(_ type: T.Type, from url: URL) -> AnyPublisher<T, Error> where T : Decodable {
         URLSession.shared.dataTaskPublisher(for: url)
             .tryMap { output in
                 
@@ -46,20 +45,7 @@ final class NetworkCombineClient: CombineClient {
             .decode(type: T.self, decoder: JSONDecoder())
             .eraseToAnyPublisher()
     }
-    
-    
 }
 
-enum NetworkErrors: Error {
-    case urlError
-    case badResponse
-    case httpError
-}
 
-protocol APIClient {
-    func fetch<T:Decodable>(_ type: T.Type, from url: URL) async throws -> T
-}
 
-protocol CombineClient {
-    func request<T: Decodable>(_ type: T.Type, from url: URL) -> AnyPublisher<T, Error>
-}
