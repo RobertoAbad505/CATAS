@@ -25,7 +25,7 @@ class HomeViewModel: ObservableObject {
         self.isLoading = true
         self.errorMessage = nil
         
-        service.fetchCatsWithCombine(skip: cats.count)
+        service.fetchWithCombine(skip: cats.count)
             .receive(on: DispatchQueue.main)
             .sink(receiveCompletion: { [weak self] completion in
                 guard let self else { return }
@@ -54,7 +54,7 @@ class HomeViewModel: ObservableObject {
         }
         
         do {
-            let response = try await service.fetchCats(skip: cats.count)
+            let response = try await service.fetchAsync(skip: cats.count)
             self.cats.append(contentsOf: response)
             print("\(response.count) cats received")
         } catch {

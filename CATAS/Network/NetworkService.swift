@@ -1,5 +1,5 @@
 //
-//  NetworkClient.swift
+//  NetworkService.swift
 //  CATAS
 //
 //  Created by Roberto Ramirez on 11/19/26.
@@ -8,9 +8,9 @@
 import Foundation
 import Combine
 
-final class NetworkService: BusinessNetworkProtocol {
+final class NetworkService: MyNetworkProtocol {
     
-    func fetch<T>(_ type: T.Type, from url: URL) async throws -> T where T : Decodable {
+    func fetch<T>(_ type: T.Type, from url: URL) async throws -> T where T: Decodable {
         
         let (data, response) = try await URLSession.shared.data(from: url)
         
@@ -28,7 +28,7 @@ final class NetworkService: BusinessNetworkProtocol {
         return try JSONDecoder().decode(T.self, from: data)
     }
     
-    func fetch<T>(_ type: T.Type, from url: URL) -> AnyPublisher<T, Error> where T : Decodable {
+    func fetch<T>(_ type: T.Type, from url: URL) -> AnyPublisher<T, Error> where T: Decodable {
         URLSession.shared.dataTaskPublisher(for: url)
             .tryMap { output in
                 
@@ -46,6 +46,5 @@ final class NetworkService: BusinessNetworkProtocol {
             .eraseToAnyPublisher()
     }
 }
-
 
 

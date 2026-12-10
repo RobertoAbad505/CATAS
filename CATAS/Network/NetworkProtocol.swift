@@ -8,7 +8,7 @@
 import Foundation
 import Combine
 
-protocol BusinessNetworkProtocol {
+protocol MyNetworkProtocol {
     func fetch<T:Decodable>(_ type: T.Type, from url: URL) async throws -> T
     
     func fetch<T: Decodable>(_ type: T.Type, from url: URL) -> AnyPublisher<T, Error>
