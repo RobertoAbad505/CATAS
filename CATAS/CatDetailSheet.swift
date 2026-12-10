@@ -24,6 +24,11 @@ struct CatDetailSheetView: View {
     var content: some View {
         VStack {
             Spacer()
+            Text("🐱CAT As a Service")
+                .font(.title2.bold())
+                .padding(10)
+                .background(.regularMaterial)
+                .clipShape(RoundedRectangle(cornerRadius: 50))
             VStack(alignment: .center) {
                 if let url = cat.imageURL {
                     UIImageView(url: url, contentMode: .fill)
