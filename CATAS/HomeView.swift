@@ -10,7 +10,7 @@ import Combine
 
 struct HomeView: View {
     
-    @StateObject var vm: HomeViewModel = .init()
+    @StateObject var vm: CatsViewModel = .init()
     let isPhone = UIDevice.current.userInterfaceIdiom == .phone
     @State var isPortrait: Bool = true
     @State var selectedCat: CatResponse? = nil

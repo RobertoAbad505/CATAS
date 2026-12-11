@@ -10,8 +10,6 @@ import Foundation
 
 class CatsServicesAPI {
     
-    private let urlString: String = "https://cataas.com/api/cats?limit=10&skip="
-    
     private var api: MyNetworkProtocol = {
 //        if #DEBUG {
 //            return NetworkService()
@@ -21,15 +19,11 @@ class CatsServicesAPI {
         return NetworkService()
     }()
     
-    func fetchAsync(skip: Int = 0) async throws -> [CatResponse] {
-        guard let url = URL(string: "\(urlString)\(skip)") else {
-            throw NetworkErrors.urlError
-        }
+    func fetchAsync(url: URL) async throws -> [CatResponse] {
         return try await api.fetch([CatResponse].self, from: url)
     }
     
-    func fetchWithCombine(skip: Int = 0) -> AnyPublisher<[CatResponse], Error> {
-        let url = URL(string: "\(urlString)\(skip)")!
+    func fetchWithCombine(url: URL) -> AnyPublisher<[CatResponse], Error> {
         return api.fetch([CatResponse].self, from: url)
     }
 }
